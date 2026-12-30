@@ -1,7 +1,8 @@
 /* Visual page, navigation and collection manager. Uses the authenticated Supabase client created by admin.js. */
 (()=>{
  const $=id=>document.getElementById(id), say=(id,msg)=>{const el=$(id);if(el)el.textContent=msg};
- if(typeof db==='undefined'||!db)return;
+ const db=window.RA_DB, cfg=window.RA_CONFIG||{};
+ if(!db){say('builder-page-status','Supabase connection is not ready. Check config.js and refresh.');return;}
  let pages=[],activePage=null,sections=[],initPromise=null;
  const slugify=s=>String(s||'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
