@@ -1,0 +1,15 @@
+RUDRASHAKTI ARTS — VISUAL EDITOR LOADING FIX
+
+This patch fixes the admin login-to-editor initialization race and makes page-query errors visible instead of leaving the selector stuck on “Loading pages…”.
+
+IMPORTANT:
+- Keep your existing config.js. This ZIP intentionally does not contain config.js.
+- This patch does not delete or modify your Supabase data.
+- Your existing static pages (Home, About, Gallery, Films, Services, Contact, Journal and FAQs) are NOT yet imported into site_pages. The editor will clearly report this. It currently lists custom pages stored in site_pages; it does not yet provide click-any-element editing of the original static page layouts.
+
+INSTALL:
+1. Extract this ZIP on your computer.
+2. Upload the contents inside the extracted folder to the root of your existing GitHub repository, preserving folder structure.
+3. When GitHub asks, replace existing files, especially admin/admin.js and admin/admin-builder.js.
+4. Do NOT replace or delete config.js.
+5. Wait for GitHub Pages to deploy, then open the admin URL and hard refresh with Cmd+Shift+R.
