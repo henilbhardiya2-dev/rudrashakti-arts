@@ -1,36 +1,26 @@
-# Rudrashakti Arts — Visual editor upgrade
+# Rudrashakti Arts — Existing-page visual editor upgrade
 
-This upgrade adds a visual page builder for new custom pages, a database-backed header/footer menu manager, gallery collection management, editable/replacable media items, and global colour/home-cover settings.
+This update adds an editor for the eight existing HTML pages without replacing their original layouts:
+Home (`index.html`), About, Gallery, Films, Services, Contact, Journal and FAQs.
 
-## Important: keep your current connection
+## What the existing-page editor supports
 
-- The ZIP intentionally does **not** include `config.js`.
-- Do not delete or replace the `config.js` already in your GitHub repository.
-- Keep your existing Supabase project and current media/settings tables.
+1. Open Admin → Visual website editor → Edit existing website pages.
+2. Choose a page from the dropdown.
+3. Click **Enable element selection**.
+4. Click a heading, paragraph, image, link, button, FAQ summary or similar text element in the preview.
+5. Edit its text, or enter a replacement image/link URL, then click **Save selected element**.
+6. Refresh the public page to verify the change.
 
-## One-time database setup
+The existing HTML layout and CSS remain in place. This editor changes selected text, image URLs and link URLs. It is not a freeform layout designer: it does not yet move sections, change CSS/layout, or add/remove blocks on the eight original pages. Custom pages remain managed separately in the page builder.
 
-1. Open your Supabase project → SQL Editor → New query.
-2. Open `PAGES-MENU-SETUP.sql` from this package and copy all its contents.
-3. Paste it into SQL Editor and click Run.
-4. This is additive: it creates `site_pages`, `site_navigation` and `site_collections`; it does not drop or overwrite your existing website tables or media.
+## One-time Supabase setup for this feature
 
-## Publish the website files
+Run `EXISTING-PAGE-EDITOR-SETUP.sql` once in the Supabase SQL Editor. This creates only the `site_page_edits` table and its access policies. It does not delete or replace existing website data.
 
-Upload and replace the extracted package files in your existing GitHub repository. Preserve your existing root `config.js` exactly as it is. Then wait for GitHub Pages to finish deploying.
+## Publish
 
-Admin URL: `https://henilbhardiya2-dev.github.io/rudrashakti-arts/admin/`
+Upload and replace the extracted website files in the existing GitHub repository. Keep your current root `config.js` unchanged; it is intentionally not included in this ZIP. Do not delete your existing assets or other files. Admin URL:
+`https://henilbhardiya2-dev.github.io/rudrashakti-arts/admin/`
 
-## What the added controls do
-
-- Visual website editor: create, edit, publish/hide and delete custom pages; change cover image, cover position, heading, description and section content; move sections up/down; preview the saved page.
-- Navigation manager: add, edit, hide/show, reorder and delete header/footer menu items.
-- Gallery collections: add, rename, hide/show and delete collections. Deleting a collection does not delete media files.
-- Media library: edit title/category, replace a file, hide/publish and delete media.
-- Website settings: change accent, background and text colours; upload a homepage cover image; change logo and founder photo.
-
-## Known boundaries
-
-The visual builder currently creates and manages **custom pages** served through `page.html?slug=...`. The existing built-in pages (Home, About, Gallery, Films, Services, Contact, Journal and FAQs) retain their current layouts; their existing text/settings controls and media feeds continue to work. This build does not yet provide click-any-element visual editing of every element on those legacy page layouts. The preview displays the saved version after you save.
-
-Media storage remains subject to your existing Supabase bucket limit (currently 50 MB per file on the configured free setup).
+After GitHub Pages finishes deploying, hard-refresh the Admin page with Cmd + Shift + R.
