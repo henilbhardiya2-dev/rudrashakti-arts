@@ -1,1 +1,1 @@
-/* Add your Supabase project details here after following SETUP-GUIDE.md. Never use the service-role key in this public file. */\nwindow.RA_CONFIG={supabaseUrl:'https://wuodlzr...supabase.co',supabaseAnonKey:'sb_publishable_9O8IKyMsjgm14DOJWK2jeQ_HqatSM01',bucket:'ra-media'};
+/* Add your Supabase project details here after following SETUP-GUIDE.md. Never use the service-role key in this public file. */window.RA_CONFIG={supabaseUrl:'https://wuodlzr...supabase.co',supabaseAnonKey:'sb_publishable_9O8IKyMsjgm14DOJWK2jeQ_HqatSM01',bucket:'ra-media'};
