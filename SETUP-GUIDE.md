@@ -44,3 +44,14 @@ Instagram: https://www.instagram.com/rudrashakti_art.s/
 
 ## 7. Personalization note
 Your logo is used in the header and admin page. A previously uploaded portrait is used in the About page and as a subtle hero background. The visual direction is warm ivory, sage, muted blush and soft champagne accents.
+
+## Expanded editor upgrade (31 Dec 2026)
+1. Keep your existing `config.js` unchanged. Do not upload a blank or replacement config file.
+2. In Supabase Dashboard → SQL Editor, run `POWERFUL-ADMIN-UPGRADE.sql` once. It creates the page-style and custom-page tables and sets their public-read / signed-in-admin policies. It also refreshes the site-settings policies. It does not delete existing content.
+3. Upload the files from this ZIP to the root of your existing GitHub repository, replacing matching files while keeping your existing `config.js`.
+4. Open the admin page and sign in with your existing Supabase admin account.
+5. In Visual website editor, select an existing page and click an element in the preview. You can now save text/link changes and basic style controls (text/background colour, font size/family, alignment, radius, padding and width). Style changes are stored in Supabase and applied on public pages.
+6. Use Custom page library to create, edit, publish, hide or delete custom pages. A published page opens at `custom-page.html?slug=your-slug`.
+7. Gallery and Films cover images have separate upload controls. Keep the founder photo in the separate Founder / About photo control.
+
+Notes: this upgrade preserves the current design and adds the listed controls; it is not a freeform drag-and-drop builder. Existing page structure and available elements remain defined by the HTML/CSS. A code-level layout or new feature change still requires a GitHub Pages deployment. Supabase Storage upload limits still apply (the free tier's per-file limit may reject large videos). Keep a backup of the current repository before replacing files.
